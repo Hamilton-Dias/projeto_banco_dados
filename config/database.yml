@@ -21,14 +21,14 @@ default: &default
   # http://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   username: hamilton
-  password: ***REMOVED***
+  password: <%= ENV['DATABASE_PASSWORD'] %>
   timeout: 5000
 
 development:
   <<: *default
   database: fejesc_development
   username: hamilton
-  password: ***REMOVED***
+  password: <%= ENV['DATABASE_PASSWORD'] %>
   timeout: 5000
 
   # The specified database role being used to connect to postgres.
@@ -65,7 +65,7 @@ test:
   <<: *default
   database: fejesc_test
   username: hamilton
-  password: ***REMOVED***
+  password: <%= ENV['DATABASE_PASSWORD'] %>
   timeout: 5000
 
 # As with config/secrets.yml, you never want to store sensitive information,
